@@ -852,8 +852,9 @@ body.night-mode #particles-js {
   display: none;
 }
 
+
 /* ==========================================================================
-   🛕 AUSPICIOUS SOUTH INDIAN KALYANA MANDAPAM (WARM & FESTIVE)
+   🛕 MAJESTIC SOUTH INDIAN TEMPLE GOPURAM & 3D DOORS
    ========================================================================== */
 
 #welcome-gate {
@@ -863,75 +864,113 @@ body.night-mode #particles-js {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  /* Warm Temple Gold & Kumkum Glow (No more dungeon black!) */
-  background:
-    radial-gradient(circle at 50% 30%, #5d1424 0%, #3a0b16 55%, #20040a 100%);
+  padding: 16px 12px;
+  /* Divine Temple Courtyard Night & Golden Radiance */
+  background: radial-gradient(circle at 50% 25%, #5a1424 0%, #360a15 60%, #170207 100%);
   overflow-y: auto;
   cursor: pointer;
 }
 
-/* Master Mandapam Portal */
-.mandapam-portal {
+/* Master Gopuram Container */
+.temple-gopuram-structure {
   position: relative;
   width: 100%;
-  max-width: 580px;
+  max-width: 590px;
   margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 12px 8px;
+  padding: 8px 0;
   transition: transform 0.6s ease, opacity 0.5s ease;
 }
 
-/* --- 1. Authentic Mango Leaf & Marigold Toranam --- */
-.mandapam-arch {
+/* --- 1. GOPURAM CROWN (గోపుర శిఖరం) --- */
+.gopuram-crown {
   width: 100%;
-  margin-bottom: 12px;
-}
-
-.mango-toran {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(8px, 2.5vw, 16px);
-  font-size: clamp(1.3rem, 3.8vw, 1.8rem);
-  margin-bottom: 10px;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
-}
-
-.sacred-namam {
-  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
-  font-size: clamp(0.92rem, 2.6vw, 1.15rem);
-  font-weight: 700;
-  color: #FFDE59; /* Radiant Turmeric Gold */
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-  margin-bottom: 4px;
-}
-
-.sacred-shloka {
-  font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
-  font-size: clamp(0.78rem, 2.1vw, 0.92rem);
-  line-height: 1.65;
-  color: #FFF6DD;
-  font-weight: 600;
-  font-style: italic;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
   margin-bottom: 8px;
 }
 
-.kalyana-tag {
-  font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  color: #FFDE59;
-  font-weight: 600;
+/* 5 Sacred Golden Kalashams */
+.gopuram-kalasams {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  margin-bottom: -2px;
 }
 
-/* --- 2. Center Mandapam Doors with Flower Columns --- */
-.mandapam-doors-wrapper {
+.kalasa {
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+}
+.k-main { font-size: clamp(2rem, 5vw, 2.5rem); }
+.k-mid { font-size: clamp(1.4rem, 3.5vw, 1.7rem); color: #FFD700; }
+.k-small { font-size: clamp(1rem, 2.8vw, 1.3rem); color: #D4AF37; }
+
+/* Tiered Gopuram Temple Roof */
+.gopuram-tiered-roof {
+  background: linear-gradient(180deg, #6b1528 0%, #4a0d1b 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 14px;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.6),
+    inset 0 0 12px rgba(212, 175, 55, 0.3);
+}
+
+.roof-tier.tier-top {
+  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  color: #FFDE59;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.roof-shloka {
+  font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
+  font-size: clamp(0.74rem, 2vw, 0.88rem);
+  line-height: 1.6;
+  color: #FFF6E0;
+  font-weight: 600;
+  font-style: italic;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Mango Leaf Toranam & Swaying Brass Bells */
+.gopuram-toran {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: rgba(30, 5, 10, 0.6);
+  border-left: 2px solid #D4AF37;
+  border-right: 2px solid #D4AF37;
+}
+
+.toran-garland {
+  font-size: clamp(0.95rem, 2.6vw, 1.2rem);
+  letter-spacing: 3px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.bell {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+  animation: templeBellSway 3s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.bell:last-child { animation-delay: 1.5s; }
+
+@keyframes templeBellSway {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+/* --- 2. TEMPLE SANCTUM DOORS (CONTENT DIRECTLY ON DOORS) --- */
+.gopuram-gateway-portal {
   position: relative;
   width: 100%;
   display: flex;
@@ -939,128 +978,128 @@ body.night-mode #particles-js {
   justify-content: center;
   perspective: 1200px;
   -webkit-perspective: 1200px;
-  margin: 10px 0;
 }
 
-/* Festive Marigold Flower Columns (Replaces the dungeon pipes!) */
-.mandapam-pillar {
-  width: 28px;
+/* Carved Temple Pillars */
+.temple-pillar {
+  width: 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   z-index: 5;
 }
 
-.pillar-garland {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 1.1rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+.pillar-top-lotus { font-size: 1.1rem; }
+.pillar-lamp { font-size: 1.2rem; filter: drop-shadow(0 0 6px #FFC107); }
+
+.pillar-column {
+  flex: 1;
+  width: 10px;
+  background: linear-gradient(90deg, #6b4d10 0%, #D4AF37 50%, #6b4d10 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  margin: 4px 0;
 }
 
-/* Center Doors Frame */
-.wedding-doors-frame {
+/* The Doors Frame */
+.temple-doors-frame {
   position: relative;
   flex: 1;
   max-width: 480px;
-  height: clamp(280px, 45vh, 350px);
+  height: clamp(280px, 46vh, 350px);
   display: flex;
   border: 3px solid #D4AF37;
-  border-radius: 16px;
+  border-radius: 0 0 14px 14px;
   box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.6),
-    0 0 25px rgba(212, 175, 55, 0.3);
-  background: #FFFDF9;
+    0 12px 35px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(212, 175, 55, 0.3);
+  background: #170308;
 }
 
-/* Left & Right Silk Doors */
-.wedding-door {
+/* Left & Right Temple Doors */
+.temple-door {
   position: relative;
   width: 50%;
   height: 100%;
-  /* Warm Royal Crimson Raw-Silk Texture (No dungeon wood) */
-  background:
-    linear-gradient(135deg, #7A192C 0%, #5C0F1E 60%, #460915 100%);
+  /* Sacred Teak & Kumkum Silk Finish */
+  background: linear-gradient(135deg, #6c1626 0%, #480c18 55%, #2a050d 100%);
   transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
   z-index: 10;
 }
 
-.wedding-door.door-left {
+.door-left {
   transform-origin: left center;
   border-right: 2px solid #D4AF37;
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
+  border-bottom-left-radius: 10px;
 }
 
-.wedding-door.door-right {
+.door-right {
   transform-origin: right center;
   border-left: 2px solid #D4AF37;
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-bottom-right-radius: 10px;
 }
 
-/* Rich Ivory-Gold Silk Inner Patrika */
-.door-silk-panel {
+/* Ornate Inner Door Inset (Warm Ivory Silk) */
+.door-inner-carving {
   position: relative;
-  height: calc(100% - 24px);
-  margin: 12px;
-  background: linear-gradient(165deg, #FFFDF8 0%, #F8F1E2 100%);
+  height: calc(100% - 22px);
+  margin: 11px;
+  background: linear-gradient(165deg, #FFFDF8 0%, #F9F2E3 100%);
   border: 1.5px solid #D4AF37;
   border-radius: 8px;
-  box-shadow: inset 0 0 10px rgba(180, 140, 60, 0.2);
-}
-
-.door-gold-border {
-  position: relative;
-  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 8px;
+  padding: 8px;
+  box-shadow: inset 0 0 12px rgba(180, 140, 60, 0.25);
 }
 
-/* Traditional Corner Flourishes (Replacing iron bolts/studs!) */
-.door-corner-flourish {
+.door-flourish {
   position: absolute;
   color: #D4AF37;
-  font-size: 0.95rem;
-  line-height: 1;
+  font-size: 0.9rem;
 }
-.tl { top: 6px; left: 8px; }
-.bl { bottom: 6px; left: 8px; transform: rotate(90deg); }
-.tr { top: 6px; right: 8px; transform: rotate(-90deg); }
-.br { bottom: 6px; right: 8px; transform: rotate(180deg); }
+.top-left { top: 4px; left: 6px; }
+.bottom-left { bottom: 4px; left: 6px; transform: rotate(90deg); }
+.top-right { top: 4px; right: 6px; transform: rotate(-90deg); }
+.bottom-right { bottom: 4px; right: 6px; transform: rotate(180deg); }
 
-.door-role {
+.door-person-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.person-role {
   font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #9E2A2B; /* Sacred Kumkum red */
-  margin-bottom: 4px;
+  color: #9E2A2B;
+  margin-bottom: 2px;
 }
 
-.door-name {
+.person-name {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  font-size: clamp(1.6rem, 4.4vw, 2.3rem);
   font-weight: 700;
-  color: #5C0F1E;
+  color: #550d1b;
   margin: 0;
   line-height: 1.15;
 }
 
-.door-mandala-lotus {
-  font-size: 1.5rem;
-  margin-top: 10px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+.door-shankhu,
+.door-chakra {
+  font-size: 1.4rem;
+  margin-top: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-/* Center Sacred Union Knot */
-.wedding-center-knot {
+/* Center Golden Knot Seal */
+.doors-center-knot {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1069,9 +1108,9 @@ body.night-mode #particles-js {
   pointer-events: none;
 }
 
-.mangalsutra-knot {
-  width: 44px;
-  height: 44px;
+.knot-circle {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #FFF0B3 0%, #D4AF37 60%, #8C6514 100%);
   display: flex;
@@ -1079,50 +1118,37 @@ body.night-mode #particles-js {
   justify-content: center;
   font-size: 1.3rem;
   border: 2px solid #FFF8D6;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.5);
 }
 
-/* --- 3. Bottom Gate Stage --- */
-.mandapam-footer {
+/* --- 3. GOPURAM THRESHOLD (Date, Venue & Button) --- */
+.gopuram-threshold {
   width: 100%;
   margin-top: 14px;
 }
 
-.footer-deepams {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-
-.deepam {
-  font-size: 1.3rem;
-  filter: drop-shadow(0 0 8px #FFC107);
-}
-
-.kalyana-date {
+.gopuram-event-date {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 0.92rem;
   font-weight: 600;
   color: #FFF6DD;
   letter-spacing: 0.18em;
-  margin: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  margin: 0 0 4px 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
-.kalyana-venue {
+.gopuram-event-venue {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 0.84rem;
   font-weight: 700;
   color: #FFDE59;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   margin: 0 0 16px 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
-/* Royal Golden Silk Button */
-.mandapam-enter-btn {
+/* Temple Entrance Button */
+.gopuram-enter-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1133,24 +1159,24 @@ body.night-mode #particles-js {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: #4A0815;
+  color: #420713;
   background: linear-gradient(135deg, #FFE89C 0%, #D4AF37 55%, #9A7B1C 100%);
   border: 1.5px solid #FFF8D6;
   border-radius: 50px;
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.5),
-    0 0 18px rgba(212, 175, 55, 0.45);
+    0 0 20px rgba(212, 175, 55, 0.5);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.mandapam-enter-btn:hover {
+.gopuram-enter-btn:hover {
   transform: scale(1.04);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 222, 89, 0.7);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 222, 89, 0.8);
   border-color: #FFFFFF;
 }
 
-.mandapam-tap-hint {
+.gopuram-tap-hint {
   margin: 10px 0 0 0;
   font-size: 0.76rem;
   color: #FFDE59;
@@ -1158,7 +1184,7 @@ body.night-mode #particles-js {
 }
 
 /* ==========================================================================
-   🚪 3D DOOR SWING ANIMATION
+   🚪 3D TEMPLE DOOR OPENING TRANSITION
    ========================================================================== */
 #welcome-gate.doors-open .door-left {
   transform: perspective(1200px) rotateY(-115deg);
@@ -1168,34 +1194,33 @@ body.night-mode #particles-js {
   transform: perspective(1200px) rotateY(115deg);
 }
 
-#welcome-gate.doors-open .wedding-center-knot {
+#welcome-gate.doors-open .doors-center-knot {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.4);
   transition: all 0.4s ease;
 }
 
-#welcome-gate.doors-open .mandapam-portal {
+#welcome-gate.doors-open .temple-gopuram-structure {
   opacity: 0;
   transform: scale(1.06);
   transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
 }
 
-/* Mobile Responsiveness */
+/* Mobile Adjustments */
 @media (max-width: 600px) {
-  .wedding-doors-frame {
+  .temple-doors-frame {
     height: 275px;
   }
-  .door-silk-panel {
+  .door-inner-carving {
     margin: 8px;
   }
-  .door-name {
+  .person-name {
     font-size: 1.5rem;
   }
-  .mandapam-pillar {
+  .temple-pillar {
     width: 20px;
   }
-  .pillar-garland {
-    font-size: 0.95rem;
-    gap: 8px;
+  .pillar-column {
+    width: 7px;
   }
 }
