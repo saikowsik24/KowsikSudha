@@ -852,8 +852,9 @@ body.night-mode #particles-js {
   display: none;
 }
 
+
 /* ==========================================================================
-   🛕 ROYAL MANDAPAM PORTAL & CENTERED 3D TEMPLE DOORS
+   🛕 AUTHENTIC SOUTH INDIAN TEMPLE GOPURAM & 3D TEAK DOORS
    ========================================================================== */
 
 #welcome-gate {
@@ -863,71 +864,156 @@ body.night-mode #particles-js {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  background: radial-gradient(circle at center, #2e0914 0%, #170308 65%, #0d0104 100%);
+  padding: 16px 12px;
+  /* Sanctum Chiaroscuro: Warm Diya Fire Radiance inside Temple Courtyard */
+  background: radial-gradient(circle at 50% 20%, #4a0d1b 0%, #29060f 55%, #120106 100%);
   overflow-y: auto;
   cursor: pointer;
 }
 
-/* Master Mandapam Portal Container */
-.mandapam-gateway {
+.temple-complex {
   position: relative;
   width: 100%;
-  max-width: 580px;
+  max-width: 590px;
   margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 10px 0;
   transition: transform 0.6s ease, opacity 0.5s ease;
 }
 
-/* --- 1. Top Toranam & Sacred Inscription --- */
-.gateway-toranam {
+/* --- 1. DRAVIDIAN TEMPLE GOPURAM TOWER --- */
+.gopuram-tower {
   width: 100%;
-  margin-bottom: 12px;
-}
-
-.toranam-garland {
-  display: flex;
-  justify-content: center;
-  gap: clamp(6px, 2.5vw, 14px);
-  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
-  margin-bottom: 8px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
-}
-
-.gate-mangalam {
-  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
-  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
-  font-weight: 700;
-  color: #FFD700;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 215, 0, 0.4);
   margin-bottom: 4px;
 }
 
-.gate-shloka {
+/* 5 Golden Kalashams */
+.gopuram-kalasam-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 16px);
+  margin-bottom: -3px;
+  position: relative;
+  z-index: 3;
+}
+
+.kalasam {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+}
+.k-lg { width: 32px; height: 48px; }
+.k-md { width: 24px; height: 38px; }
+.k-sm { width: 18px; height: 30px; }
+
+/* Stepped Temple Shikhara Roof */
+.gopuram-shikhara {
+  background:
+    linear-gradient(180deg, #6b1424 0%, #430b16 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 14px 14px 0 0;
+  padding: 12px 16px;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.7),
+    inset 0 0 16px rgba(212, 175, 55, 0.35);
+}
+
+/* Lord Venkateswara Shanku-Namam-Chakra */
+.holy-namam-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.crest-icon {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+.balaji-tilak {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+}
+
+.namam-white {
+  width: 5px;
+  height: 22px;
+  background: #FFFDF0;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.namam-red {
+  width: 4px;
+  height: 24px;
+  background: #C62828;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(198, 40, 40, 0.8);
+}
+
+.temple-mangalam-text {
+  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
+  font-size: clamp(0.88rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  color: #FFDE59;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  margin-bottom: 4px;
+}
+
+.temple-shloka-text {
   font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
-  font-size: clamp(0.76rem, 2vw, 0.88rem);
+  font-size: clamp(0.74rem, 2vw, 0.86rem);
   line-height: 1.6;
-  color: #F8E7BE;
+  color: #FFF6DD;
   font-weight: 600;
   font-style: italic;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-  margin-bottom: 6px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-.gate-title-tag {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  color: #D4AF37;
-  font-weight: 600;
+/* Temple Bells & Torana Border */
+.temple-bell-garland {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: rgba(25, 4, 9, 0.85);
+  border-left: 2px solid #D4AF37;
+  border-right: 2px solid #D4AF37;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
 }
 
-/* --- 2. Center Architectural Portal (Pillars + Double Doors) --- */
-.doors-portal {
+.bell-svg {
+  width: 22px;
+  height: 28px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+  animation: templeBellSway 3s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.right-bell .bell-svg { animation-delay: 1.5s; }
+
+@keyframes templeBellSway {
+  0% { transform: rotate(-7deg); }
+  100% { transform: rotate(7deg); }
+}
+
+.temple-torana-strip {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.t-flower.y { color: #FFDE59; }
+.t-flower.o { color: #FFA000; }
+.t-leaf { color: #81C784; }
+
+/* --- 2. TEMPLE SANCTUM WITH STONE PILLARS & HEAVY CARVED TEAK DOORS --- */
+.temple-sanctum-portal {
   position: relative;
   width: 100%;
   display: flex;
@@ -935,66 +1021,97 @@ body.night-mode #particles-js {
   justify-content: center;
   perspective: 1200px;
   -webkit-perspective: 1200px;
-  margin: 10px 0;
 }
 
-/* Royal Carved Palace Pillars on Left & Right */
-.palace-pillar {
-  width: 26px;
+/* Carved Dravidian Stone Pillars */
+.stone-pillar {
+  width: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: linear-gradient(90deg, #381907 0%, #8A5D24 50%, #2A1103 100%);
+  border-top: 3px solid #D4AF37;
+  border-bottom: 3px solid #D4AF37;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
   z-index: 5;
 }
 
-.pillar-cap {
-  color: #FFD700;
-  font-size: 1.1rem;
-  line-height: 1;
-}
-
-.pillar-shaft {
-  flex: 1;
-  width: 12px;
-  background: linear-gradient(90deg, #61460B 0%, #D4AF37 50%, #61460B 100%);
-  border-radius: 4px;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
-  margin: 4px 0;
-}
-
-.pillar-base {
-  width: 20px;
-  height: 8px;
+.pillar-top-bracket {
+  width: 100%;
+  height: 12px;
   background: #B38728;
-  border-radius: 2px;
+  border-bottom: 1px solid #FFDE59;
 }
 
-/* Double Doors Frame */
+.pillar-fluted-shaft {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 6px 0;
+}
+
+.flute-line {
+  width: 2px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border-right: 1px solid rgba(255, 222, 89, 0.3);
+}
+
+.pillar-diya-niche {
+  width: 24px;
+  height: 24px;
+  border-radius: 50% 50% 0 0;
+  background: #140502;
+  border: 1px solid #D4AF37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.diya-oil-lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFD54F;
+  box-shadow: 0 0 10px 4px rgba(255, 179, 0, 0.9);
+}
+
+.pillar-stepped-base {
+  width: 100%;
+  height: 14px;
+  background: #5A3A13;
+  border-top: 2px solid #8C6514;
+}
+
+/* The Heavy Doors Frame */
 .temple-doors-frame {
   position: relative;
   flex: 1;
-  max-width: 480px;
-  height: clamp(280px, 46vh, 360px);
+  max-width: 470px;
+  height: clamp(280px, 46vh, 350px);
   display: flex;
-  border: 3px solid #D4AF37;
-  border-radius: 12px;
+  border-left: 2px solid #D4AF37;
+  border-right: 2px solid #D4AF37;
+  border-bottom: 4px solid #D4AF37;
+  border-radius: 0 0 10px 10px;
   box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.85),
-    0 0 20px rgba(212, 175, 55, 0.25);
-  background: #120306;
+    0 14px 40px rgba(0, 0, 0, 0.9),
+    0 0 25px rgba(212, 175, 55, 0.35);
+  background: #110206;
 }
 
-/* The Left and Right Temple Doors */
+/* Heavy Carved Teakwood Doors */
 .temple-door {
   position: relative;
   width: 50%;
   height: 100%;
-  /* Rich Teakwood & Royal Crimson Velvet Finish */
+  /* Dark Antique Teak Finish */
   background:
-    radial-gradient(ellipse at center, rgba(160, 35, 60, 0.3) 0%, rgba(15, 2, 5, 0.95) 100%),
-    linear-gradient(135deg, #440f1c 0%, #290810 50%, #150206 100%);
-  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.9);
-  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
+    linear-gradient(135deg, #421609 0%, #2A0D04 60%, #160601 100%);
+  transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
   z-index: 10;
 }
@@ -1002,102 +1119,93 @@ body.night-mode #particles-js {
 .door-left {
   transform-origin: left center;
   border-right: 2px solid #D4AF37;
-  border-top-left-radius: 8px;
   border-bottom-left-radius: 8px;
 }
 
 .door-right {
   transform-origin: right center;
   border-left: 2px solid #D4AF37;
-  border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
 }
 
-/* Inner Carved Panels */
-.door-inner-panel {
+/* Embossed Brass Plate Inset (తాపడం చేసిన ఇత్తడి ఫలకం) */
+.teak-panel {
   position: relative;
-  height: calc(100% - 24px);
-  margin: 12px;
-  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  height: calc(100% - 20px);
+  margin: 10px;
+  background:
+    radial-gradient(circle at center, #691726 0%, #3D0B14 100%);
+  border: 2px solid #B38728;
   border-radius: 6px;
+  box-shadow:
+    inset 0 0 16px rgba(0, 0, 0, 0.8),
+    0 0 8px rgba(212, 175, 55, 0.3);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
+  padding: 8px;
 }
 
-/* Corner Studs */
-.door-corner {
+/* Brass Pyramid Studs on 4 Corners */
+.brass-pyramid-studs .stud {
   position: absolute;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #FFF0A8, #D4AF37 60%, #5E4108 100%);
+  background: radial-gradient(circle at 35% 35%, #FFF9C4 0%, #FFD54F 60%, #8C6514 100%);
+  border-radius: 2px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
-.stud-tl { top: 6px; left: 6px; }
-.stud-bl { bottom: 6px; left: 6px; }
-.stud-tr { top: 6px; right: 6px; }
-.stud-br { bottom: 6px; right: 6px; }
+.brass-pyramid-studs .stud:nth-child(1) { top: 6px; left: 6px; }
+.brass-pyramid-studs .stud:nth-child(2) { top: 6px; right: 6px; }
+.brass-pyramid-studs .stud:nth-child(3) { bottom: 6px; left: 6px; }
+.brass-pyramid-studs .stud:nth-child(4) { bottom: 6px; right: 6px; }
 
-.door-motif {
-  color: #D4AF37;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
-}
-
-.door-side-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  color: #D4AF37;
-  margin-bottom: 4px;
-}
-
-.door-person-name {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
-  font-weight: 700;
-  color: #FFF9EA;
-  margin: 0;
-  line-height: 1.1;
-  text-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.95),
-    0 0 15px rgba(212, 175, 55, 0.5);
-}
-
-/* Traditional Brass Ring Knockers */
-.brass-knocker {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+.door-embossed-plate {
   display: flex;
   flex-direction: column;
   align-items: center;
-  z-index: 15;
 }
-.knocker-left { right: 8px; }
-.knocker-right { left: 8px; }
 
-.knocker-plate {
+.sacred-kalasha-icon {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.door-tag {
+  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #FFDE59;
+  margin-bottom: 2px;
+}
+
+.door-groom-name,
+.door-bride-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 4.4vw, 2.2rem);
+  font-weight: 700;
+  color: #FFFDF0;
+  margin: 0;
+  line-height: 1.15;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 14px rgba(255, 215, 0, 0.5);
+}
+
+.door-brass-rosette {
+  color: #FFDE59;
   font-size: 1.1rem;
-  color: #FFD700;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 8px;
 }
 
-.knocker-ring {
-  width: 22px;
-  height: 28px;
-  margin-top: -4px;
-  border: 3.5px solid #D4AF37;
-  border-radius: 50%;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+.brass-door-handle {
+  display: none !important;
 }
-
-/* Center Golden Ampersand Joining the Doors */
-.door-center-seam {
+/* Central Auspicious Latch Knot */
+.temple-door-latch {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1106,87 +1214,87 @@ body.night-mode #particles-js {
   pointer-events: none;
 }
 
-.seam-amp {
-  display: inline-flex;
+.latch-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF9C4 0%, #FFD54F 55%, #8C6514 100%);
+  border: 2px solid #FFFDE7;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #FFEBA3 0%, #D4AF37 60%, #8C6514 100%);
-  color: #2D0811;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  border: 1.5px solid #FFF5D0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8), 0 0 16px rgba(255, 215, 0, 0.6);
 }
 
-/* --- 3. Bottom Gate Stage --- */
-.gateway-footer {
+.latch-om {
+  font-size: 1.4rem;
+}
+
+/* --- 3. TEMPLE THRESHOLD & BUTTON --- */
+.temple-threshold {
   width: 100%;
   margin-top: 14px;
 }
 
-.gate-event-date {
+.temple-date {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #F8E7BE;
+  color: #FFF6DD;
   letter-spacing: 0.18em;
   margin: 0 0 4px 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-.gate-event-venue {
+.temple-venue {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: #FFD700;
+  color: #FFDE59;
   letter-spacing: 0.2em;
   margin: 0 0 16px 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-/* Royal Golden Opening Button */
-.door-open-button {
+/* Royal Temple Entrance Button */
+.temple-door-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 48px;
+  gap: 10px;
+  min-height: 50px;
   padding: 13px 36px;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #2D0811;
-  background: linear-gradient(135deg, #FFE89C 0%, #D4AF37 50%, #9A7B1C 100%);
-  border: 1.5px solid #FFF5CC;
+  color: #38070F;
+  /* Gold Leaf Gradient */
+  background: linear-gradient(135deg, #FFF9C4 0%, #FFD54F 50%, #B38728 100%);
+  border: 1.5px solid #FFFDE7;
   border-radius: 50px;
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(212, 175, 55, 0.55);
+    0 8px 24px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 215, 0, 0.5);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.door-open-button:hover {
+.temple-door-btn:hover {
   transform: scale(1.04);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.8);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 28px rgba(255, 222, 89, 0.8);
   border-color: #FFFFFF;
 }
 
-.door-tap-hint {
+.temple-hint {
   margin: 10px 0 0 0;
-  font-size: 0.74rem;
-  color: #D4AF37;
-  letter-spacing: 0.04em;
-  opacity: 0.85;
+  font-size: 0.76rem;
+  color: #FFDE59;
+  opacity: 0.9;
 }
 
 /* ==========================================================================
-   🚪 3D DOOR OPENING ANIMATION (Triggers on click)
+   🚪 3D TEMPLE DOOR SWING ANIMATION
    ========================================================================== */
 #welcome-gate.doors-open .door-left {
   transform: perspective(1200px) rotateY(-115deg);
@@ -1196,37 +1304,31 @@ body.night-mode #particles-js {
   transform: perspective(1200px) rotateY(115deg);
 }
 
-#welcome-gate.doors-open .door-center-seam {
+#welcome-gate.doors-open .temple-door-latch {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
+  transform: translate(-50%, -50%) scale(0.3);
   transition: all 0.4s ease;
 }
 
-#welcome-gate.doors-open .mandapam-gateway {
+#welcome-gate.doors-open .temple-complex {
   opacity: 0;
-  transform: scale(1.08);
+  transform: scale(1.06);
   transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
 }
 
-/* Mobile Adjustments */
+/* Mobile Responsiveness */
 @media (max-width: 600px) {
-  .mandapam-gateway {
-    max-width: 100%;
-  }
   .temple-doors-frame {
-    height: 270px;
+    height: 275px;
   }
-  .door-inner-panel {
-    margin: 8px;
-    padding: 6px;
+  .teak-panel {
+    margin: 6px;
   }
-  .door-person-name {
-    font-size: 1.5rem;
+  .stone-pillar {
+    width: 22px;
   }
-  .palace-pillar {
-    width: 18px;
-  }
-  .pillar-shaft {
-    width: 8px;
+  .door-groom-name,
+  .door-bride-name {
+    font-size: 1.45rem;
   }
 }
