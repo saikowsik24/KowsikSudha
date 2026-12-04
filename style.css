@@ -852,263 +852,288 @@ body.night-mode #particles-js {
   display: none;
 }
 
-/* ==========================================================================
-   🛕 TRADITIONAL 3D TEMPLE DOORS (WELCOME GATE)
-   ========================================================================== */
+//* ==========================================================================
+    🛕 FULL-SCREEN TEMPLE DOORS (NO BOX - DIRECTLY ON DOORS)
+    ========================================================================== */
 
-#welcome-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 2500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1400px; /* Gives realistic 3D depth to the swinging doors */
-  background: #18040a;
-  overflow: hidden;
-  transition: opacity 0.5s ease;
-}
+ #welcome-gate {
+   position: fixed;
+   inset: 0;
+   z-index: 2500;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   perspective: 1400px;
+   -webkit-perspective: 1400px;
+   background: #140307;
+   overflow: hidden;
+ }
 
-/* Base Door Panel (Carved Teakwood & Royal Crimson Finish) */
-.temple-door {
-  position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  background:
-    radial-gradient(circle at center, rgba(165, 42, 42, 0.25) 0%, rgba(20, 5, 8, 0.85) 100%),
-    linear-gradient(135deg, #42101e 0%, #290812 50%, #150308 100%);
-  border-top: 8px solid #916c1d;
-  border-bottom: 8px solid #916c1d;
-  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8);
-  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backface-visibility: hidden;
-  z-index: 10;
-}
+ /* Traditional Toranam Garland across the top arch */
+ .door-toranam {
+   position: absolute;
+   top: 10px;
+   left: 0;
+   width: 100%;
+   display: flex;
+   justify-content: space-around;
+   font-size: 1.5rem;
+   z-index: 40;
+   pointer-events: none;
+   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+ }
 
-/* Left Door - Anchors on left edge */
-.door-left {
-  left: 0;
-  transform-origin: left center;
-  border-right: 3px solid #D4AF37;
-  border-left: 8px solid #5a1525;
-}
+ /* --- THE TWO MASSIVE TEMPLE DOORS --- */
+ .temple-door {
+   position: absolute;
+   top: 0;
+   width: 50%;
+   height: 100%;
+   z-index: 10;
+   /* Deep Carved Teakwood & Royal Crimson Lacquer */
+   background:
+     radial-gradient(ellipse at 50% 50%, rgba(180, 50, 75, 0.25) 0%, rgba(20, 3, 7, 0.95) 100%),
+     linear-gradient(135deg, #45111e 0%, #2b0811 50%, #160206 100%);
+   border-top: 12px solid #8e6c1e;
+   border-bottom: 12px solid #8e6c1e;
+   box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.9);
+   transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+   will-change: transform;
+ }
 
-/* Right Door - Anchors on right edge */
-.door-right {
-  right: 0;
-  transform-origin: right center;
-  border-left: 3px solid #D4AF37;
-  border-right: 8px solid #5a1525;
-}
+ /* Left Door - Hinged on Left */
+ .door-left {
+   left: 0;
+   transform-origin: left center;
+   border-right: 3px solid #D4AF37;
+   border-left: 10px solid #1a0308;
+ }
 
-/* Traditional Carved Door Inset Frame */
-.door-frame {
-  position: relative;
-  width: 82%;
-  height: 88%;
-  margin: 6vh auto;
-  border: 2px solid rgba(212, 175, 55, 0.45);
-  box-shadow:
-    inset 0 0 20px rgba(0, 0, 0, 0.6),
-    0 0 0 6px rgba(45, 10, 18, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+ /* Right Door - Hinged on Right */
+ .door-right {
+   right: 0;
+   transform-origin: right center;
+   border-left: 3px solid #D4AF37;
+   border-right: 10px solid #1a0308;
+ }
 
-/* Brass Temple Studs */
-.brass-studs-grid {
-  position: absolute;
-  inset: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
+ /* Traditional Carved Wooden Inset Border */
+ .door-inner-carving {
+   position: relative;
+   width: 82%;
+   height: 86%;
+   margin: 7vh auto;
+   border: 2px solid rgba(212, 175, 55, 0.4);
+   box-shadow:
+     inset 0 0 25px rgba(0, 0, 0, 0.8),
+     0 0 0 8px rgba(40, 8, 16, 0.7);
+ }
 
-.brass-studs-grid .stud {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff2a3 0%, #d4af37 55%, #6a4c0c 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
-}
+ /* Brass Door Studs */
+ .door-studs {
+   position: absolute;
+   inset: 16px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   pointer-events: none;
+ }
 
-/* Ornate Brass Door Handles */
-.door-handle {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.8rem;
-  color: #f7d779;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px rgba(212, 175, 55, 0.6);
-  user-select: none;
-}
+ .door-studs .stud {
+   width: 16px;
+   height: 16px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 35%, #fff1a8, #d4af37 60%, #593e09 100%);
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+ }
 
-.handle-left {
-  right: 18px;
-}
+ /* Traditional Brass Pull-Ring Handles */
+ .door-brass-handle {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   z-index: 15;
+ }
 
-.handle-right {
-  left: 18px;
-}
+ .handle-left { right: 18px; }
+ .handle-right { left: 18px; }
 
-/* Center Royal Crest Card (Floats in the center across both doors) */
-.door-center-crest {
-  position: relative;
-  z-index: 25;
-  width: 92%;
-  max-width: 540px;
-  text-align: center;
-  transition: transform 0.8s ease, opacity 0.6s ease;
-}
+ .handle-plate {
+   font-size: 1.8rem;
+   color: #D4AF37;
+   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+ }
 
-.crest-card {
-  padding: clamp(26px, 4vw, 40px) clamp(18px, 4vw, 36px);
-  background: linear-gradient(165deg, #FFFDF8 0%, #F8F1E2 100%);
-  border: 2px solid #D4AF37;
-  border-radius: 16px;
-  box-shadow:
-    0 0 0 1px rgba(212, 175, 55, 0.5),
-    inset 0 0 0 5px #FFFDF8,
-    inset 0 0 0 6.5px rgba(212, 175, 55, 0.4),
-    0 20px 50px rgba(0, 0, 0, 0.7),
-    0 0 35px rgba(212, 175, 55, 0.25);
-}
+ .handle-ring {
+   width: 32px;
+   height: 42px;
+   margin-top: -6px;
+   border: 5px solid #d4af37;
+   border-radius: 50%;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+   background: transparent;
+ }
 
-.welcome-mangalam {
-  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
-  font-size: clamp(0.85rem, 2vw, 0.95rem);
-  font-weight: 700;
-  color: #9E2A2B;
-  letter-spacing: 0.5px;
-  margin-bottom: 6px;
-}
+ /* ==========================================================================
+    📜 TEXT ENGRAVED DIRECTLY ON THE DOORS (NO WHITE BOX, NO SQUARE CARD)
+    ========================================================================== */
+ .door-engraved-content {
+   position: relative;
+   z-index: 30;
+   width: 90%;
+   max-width: 620px;
+   text-align: center;
+   pointer-events: auto;
+   transition: opacity 0.6s ease, transform 0.6s ease;
+ }
 
-.welcome-shloka {
-  font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
-  font-size: clamp(0.76rem, 1.8vw, 0.85rem);
-  line-height: 1.6;
-  color: #8C6212;
-  font-weight: 600;
-  font-style: italic;
-  margin-bottom: 12px;
-}
+ /* Sacred Shlokas in Golden Glow */
+ .door-mangalam {
+   font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
+   font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+   font-weight: 700;
+   color: #FFD700;
+   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 215, 0, 0.5);
+   margin-bottom: 8px;
+   letter-spacing: 1px;
+ }
 
-.welcome-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 auto 12px auto;
-  max-width: 200px;
-}
+ .door-shloka {
+   font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
+   font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+   line-height: 1.7;
+   color: #FDF4D4;
+   font-weight: 600;
+   font-style: italic;
+   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 10px rgba(212, 175, 55, 0.35);
+   margin-bottom: 16px;
+ }
 
-.welcome-divider .motif-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-}
+ .door-gold-divider {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 12px;
+   margin: 0 auto 16px auto;
+   max-width: 240px;
+ }
 
-.welcome-divider .motif-icon {
-  color: #D4AF37;
-  font-size: 0.8rem;
-}
+ .door-gold-divider .d-line {
+   flex: 1;
+   height: 1.5px;
+   background: linear-gradient(90deg, transparent, #FFD700, transparent);
+ }
 
-.welcome-subtitle {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.74rem;
-  letter-spacing: 0.25em;
-  color: #8C6212;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
+ .door-gold-divider .d-icon {
+   color: #FFD700;
+   font-size: 1rem;
+ }
 
-.welcome-title {
-  margin: 0 0 10px 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.2rem, 6vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #631e31;
-}
+ .door-invitation-tag {
+   font-family: 'Playfair Display', Georgia, serif;
+   font-size: 0.8rem;
+   letter-spacing: 0.3em;
+   color: #FFD700;
+   text-transform: uppercase;
+   margin-bottom: 8px;
+   font-weight: 600;
+   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+ }
 
-.welcome-date {
-  font-family: 'Playfair Display', Georgia, serif;
-  margin: 0 0 6px 0;
-  color: #704355;
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
+ /* Couple Names in Grand Temple Gold */
+ .door-couple-names {
+   margin: 0 0 12px 0;
+   font-family: 'Playfair Display', Georgia, serif;
+   font-size: clamp(2.4rem, 7vw, 4rem);
+   font-weight: 700;
+   line-height: 1.2;
+   color: #FFF9E6;
+   text-shadow:
+     0 3px 12px rgba(0, 0, 0, 0.95),
+     0 0 20px rgba(212, 175, 55, 0.6);
+   letter-spacing: 1px;
+ }
 
-.welcome-venue {
-  font-family: 'Playfair Display', Georgia, serif;
-  margin: 0 0 24px 0;
-  color: #8C6212;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
+ .door-couple-names span {
+   color: #FFD700;
+   font-weight: 400;
+ }
 
-/* Royal Glowing Door Opening Button */
-#open-invitation,
-.welcome-btn.traditional-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 13px 32px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: #FFFDF8;
-  background: linear-gradient(135deg, #7A1D34 0%, #521323 100%);
-  border: 1.5px solid #D4AF37;
-  border-radius: 50px;
-  box-shadow:
-    0 6px 20px rgba(82, 19, 35, 0.4),
-    0 0 15px rgba(212, 175, 55, 0.35);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
+ .door-date {
+   font-family: 'Playfair Display', Georgia, serif;
+   margin: 0 0 8px 0;
+   color: #F8EDD1;
+   font-size: 1rem;
+   font-weight: 600;
+   letter-spacing: 0.2em;
+   text-transform: uppercase;
+   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+ }
 
-#open-invitation:hover {
-  background: linear-gradient(135deg, #8E233E 0%, #63172B 100%);
-  transform: scale(1.03);
-  box-shadow: 0 8px 25px rgba(82, 19, 35, 0.6), 0 0 25px rgba(212, 175, 55, 0.6);
-}
+ .door-venue {
+   font-family: 'Playfair Display', Georgia, serif;
+   margin: 0 0 28px 0;
+   color: #FFD700;
+   font-size: 0.9rem;
+   font-weight: 700;
+   letter-spacing: 0.22em;
+   text-transform: uppercase;
+   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+ }
 
-/* 🚪 THE 3D DOOR OPENING ANIMATION (Triggered on click) */
-#welcome-gate.doors-open .door-left {
-  transform: rotateY(-110deg); /* Left door swings wide open */
-}
+ /* 🌟 GOLDEN TEMPLE LATCH / DOOR OPEN BUTTON */
+ .door-open-button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+   min-height: 52px;
+   padding: 15px 40px;
+   font-family: 'Playfair Display', Georgia, serif;
+   font-size: 1.1rem;
+   font-weight: 700;
+   letter-spacing: 0.05em;
+   color: #310813;
+   /* Pure Golden Foil Gradient */
+   background: linear-gradient(135deg, #FFE89C 0%, #D4AF37 50%, #9A7B1C 100%);
+   border: 2px solid #FFF5CC;
+   border-radius: 50px;
+   box-shadow:
+     0 8px 25px rgba(0, 0, 0, 0.8),
+     0 0 25px rgba(212, 175, 55, 0.6);
+   cursor: pointer;
+   transition: all 0.3s ease;
+ }
 
-#welcome-gate.doors-open .door-right {
-  transform: rotateY(110deg); /* Right door swings wide open */
-}
+ .door-open-button:hover {
+   transform: scale(1.05);
+   box-shadow:
+     0 10px 30px rgba(0, 0, 0, 0.9),
+     0 0 35px rgba(255, 215, 0, 0.8);
+   border-color: #FFFFFF;
+ }
 
-#welcome-gate.doors-open .door-center-crest {
-  opacity: 0;
-  transform: scale(0.85); /* Crest gently shrinks and vanishes as doors open */
-  pointer-events: none;
-}
+ /* ==========================================================================
+    🚪 3D DOOR OPENING ANIMATION (Swings wide open when clicked)
+    ========================================================================== */
+ #welcome-gate.doors-open .door-left {
+   transform: perspective(1400px) rotateY(-110deg);
+ }
 
-@media (max-width: 600px) {
-  .crest-card {
-    padding: 24px 14px;
-    border-radius: 12px;
-  }
-  .welcome-title {
-    font-size: 2rem;
-  }
-  .welcome-venue {
-    margin-bottom: 18px;
-  }
-}
+ #welcome-gate.doors-open .door-right {
+   transform: perspective(1400px) rotateY(110deg);
+ }
+
+ #welcome-gate.doors-open .door-engraved-content {
+   opacity: 0;
+   transform: scale(0.85);
+   pointer-events: none;
+ }
+
+ #welcome-gate.doors-open .door-toranam {
+   opacity: 0;
+   transition: opacity 0.5s ease;
+ }}

@@ -10,51 +10,71 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
-  <!-- 🛕 TRADITIONAL ROYAL TEMPLE DOORS (WELCOME GATE) -->
+  <!-- 🛕 FULL-SCREEN ROYAL TEMPLE DOORS (NO BOX - WRITTEN DIRECTLY ON THE DOORS) -->
   <div id="welcome-gate">
-      <!-- Left Door Leaf -->
+      <!-- Traditional Mango Leaf Garland (Toranam) along the top door arch -->
+      <div class="door-toranam">
+          <span>🌿</span><span>🌼</span><span>🌿</span><span>🌸</span><span>🌿</span><span>🌼</span><span>🌿</span>
+      </div>
+
+      <!-- Left Temple Door Leaf -->
       <div class="temple-door door-left">
-          <div class="door-frame">
-              <div class="brass-studs-grid">
-                  <span class="stud"></span><span class="stud"></span>
-                  <span class="stud"></span><span class="stud"></span>
+          <div class="door-inner-carving">
+              <div class="door-studs">
+                  <span class="stud"></span>
+                  <span class="stud"></span>
+                  <span class="stud"></span>
+                  <span class="stud"></span>
               </div>
-              <div class="door-handle handle-left">❖</div>
+              <!-- Traditional Brass Pull-Ring Handle -->
+              <div class="door-brass-handle handle-left">
+                  <div class="handle-plate">❖</div>
+                  <div class="handle-ring"></div>
+              </div>
           </div>
       </div>
 
-      <!-- Right Door Leaf -->
+      <!-- Right Temple Door Leaf -->
       <div class="temple-door door-right">
-          <div class="door-frame">
-              <div class="brass-studs-grid">
-                  <span class="stud"></span><span class="stud"></span>
-                  <span class="stud"></span><span class="stud"></span>
+          <div class="door-inner-carving">
+              <div class="door-studs">
+                  <span class="stud"></span>
+                  <span class="stud"></span>
+                  <span class="stud"></span>
+                  <span class="stud"></span>
               </div>
-              <div class="door-handle handle-right">❖</div>
+              <!-- Traditional Brass Pull-Ring Handle -->
+              <div class="door-brass-handle handle-right">
+                  <div class="handle-plate">❖</div>
+                  <div class="handle-ring"></div>
+              </div>
           </div>
       </div>
 
-      <!-- Center Royal Wedding Seal / Crest across the doors -->
-      <div class="door-center-crest">
-          <div class="crest-card">
-              <div class="welcome-mangalam">॥ శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు ॥</div>
-              <div class="welcome-shloka">
-                  కల్యాణాద్భుత గాత్రాయ కామితార్థ ప్రదాయినే ।<br>
-                  శ్రీమద్వేంకటనాథాయ శ్రీనివాసాయ మంగళమ్ ॥
-              </div>
-              <div class="welcome-divider">
-                  <span class="motif-line"></span>
-                  <span class="motif-icon">❖</span>
-                  <span class="motif-line"></span>
-              </div>
-              <p class="welcome-subtitle">WEDDING INVITATION</p>
-              <h1 class="welcome-title">Kowsik &amp; Sudha</h1>
-              <p class="welcome-date">DECEMBER 20, 2026</p>
-              <p class="welcome-venue">PORUMAMILLA &amp; VEMPALLI</p>
-              <button id="open-invitation" class="welcome-btn traditional-btn">
-                  Open Royal Doors 🪕
-              </button>
+      <!-- Content Engraved Directly on the Doors (NO BOX) -->
+      <div class="door-engraved-content">
+          <div class="door-mangalam">॥ శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు ॥</div>
+
+          <div class="door-shloka">
+              కల్యాణాద్భుత గాత్రాయ కామితార్థ ప్రదాయినే ।<br>
+              శ్రీమద్వేంకటనాథాయ శ్రీనివాసాయ మంగళమ్ ॥
           </div>
+
+          <div class="door-gold-divider">
+              <span class="d-line"></span>
+              <span class="d-icon">❖</span>
+              <span class="d-line"></span>
+          </div>
+
+          <p class="door-invitation-tag">WEDDING INVITATION</p>
+          <h1 class="door-couple-names">Kowsik <span>&amp;</span> Sudha</h1>
+          <p class="door-date">DECEMBER 20, 2026</p>
+          <p class="door-venue">PORUMAMILLA &amp; VEMPALLI</p>
+
+          <!-- Golden Temple Latch / Door Opening Button -->
+          <button id="open-invitation" class="door-open-button">
+              Open Wedding Doors 🪕
+          </button>
       </div>
   </div>
 
@@ -204,45 +224,69 @@
 
   <script>
       document.addEventListener("DOMContentLoaded", function () {
-        // --- 1. Welcome Gate & Background Music Logic ---
-        const openButton = document.getElementById("open-invitation") || document.getElementById("enter-btn");
+                // --- 1. Royal Temple Doors Opening Logic ---
+        const openButton = document.getElementById("open-invitation");
+        const welcomeGate = document.getElementById("welcome-gate");
+        const weddingSite = document.getElementById("wedding-site");
         const music = document.getElementById("bgMusic");
-        const musicToggleButton = document.querySelector(".music-button button") || document.querySelector(".music-button");
+        const musicToggleButton =
+          document.querySelector(".music-button button") ||
+          document.querySelector(".music-button");
 
-        if (openButton) {
-          openButton.addEventListener("click", function () {
-            // 1a. Play music on direct user click (satisfies autoplay policies)
-            if (music) {
-              music.muted = false;
-              music.play().then(() => {
+        let doorsOpened = false;
+
+        function openTempleDoors() {
+          if (doorsOpened) return;
+          doorsOpened = true;
+
+          // 1a. Play music immediately on click
+          if (music) {
+            music.muted = false;
+            music
+              .play()
+              .then(() => {
                 if (musicToggleButton) musicToggleButton.textContent = "🔊";
-              }).catch((err) => {
-                console.warn("Playback blocked or failed:", err);
-              });
-            }
+              })
+              .catch((err) => console.warn("Audio playback note:", err));
+          }
 
-            // 1b. Reveal wedding site & hide welcome gate
-            const weddingSite = document.getElementById("wedding-site");
-            const welcomeGate = document.getElementById("welcome-gate");
+          // 1b. Reveal the wedding site behind the opening doors
+          if (weddingSite) weddingSite.style.display = "block";
+          window.scrollTo(0, 0);
 
-            if (weddingSite) weddingSite.style.display = "block";
-            if (typeof initializeParticles === "function") {
-              initializeParticles(document.body.classList.contains("night-mode"));
-            }
-            if (welcomeGate) welcomeGate.style.display = "none";
+          // 1c. Trigger 3D swinging door animation
+          if (welcomeGate) {
+            welcomeGate.classList.add("doors-open");
 
-            window.scrollTo(0, 0);
-          });
+            // Wait 1.4 seconds for doors to swing wide open before hiding gate
+            setTimeout(function () {
+              welcomeGate.style.display = "none";
+              if (typeof initializeParticles === "function") {
+                initializeParticles(document.body.classList.contains("night-mode"));
+              }
+            }, 1400);
+          }
         }
 
-        // 1c. Allow guest to toggle music (play/pause) once inside
+        // Click button OR click doors to open
+        if (openButton) {
+          openButton.addEventListener("click", openTempleDoors);
+        }
+        if (welcomeGate) {
+          welcomeGate.addEventListener("click", openTempleDoors);
+        }
+
+        // 1d. Allow guests to toggle music (play/pause) once inside
         if (musicToggleButton && music) {
           musicToggleButton.addEventListener("click", function (e) {
             e.stopPropagation();
             if (music.paused) {
-              music.play().then(() => {
-                musicToggleButton.textContent = "🔊";
-              }).catch((err) => console.warn("Toggle play error:", err));
+              music
+                .play()
+                .then(() => {
+                  musicToggleButton.textContent = "🔊";
+                })
+                .catch((err) => console.warn("Toggle play error:", err));
             } else {
               music.pause();
               musicToggleButton.textContent = "🔇";
