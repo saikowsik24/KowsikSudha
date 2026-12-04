@@ -10,31 +10,95 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
+  <!-- 🛕 ROYAL MANDAPAM PORTAL & 3D DOORS (CENTERED WITH FLORAL DECOR) -->
   <div id="welcome-gate">
-      <div class="welcome-card traditional-gate">
-          <!-- 1. Sacred Inscription -->
-          <div class="welcome-mangalam">॥ శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు ॥</div>
+      <div class="mandapam-gateway">
 
-          <!-- 2. Venkateswara Kalyana Shloka -->
-          <div class="welcome-shloka">
-              కల్యాణాద్భుత గాత్రాయ కామితార్థ ప్రదాయినే ।<br>
-              శ్రీమద్వేంకటనాథాయ శ్రీనివాసాయ మంగళమ్ ॥
+          <!-- 1. Top Floral Arch & Sacred Shlokas -->
+          <div class="gateway-toranam">
+              <div class="toranam-garland">
+                  <span>🍃</span><span>🌼</span><span>🌸</span><span>🌼</span><span>🍃</span><span>🌼</span><span>🌸</span><span>🌼</span><span>🍃</span>
+              </div>
+              <div class="gate-top-inscription">
+                  <div class="gate-mangalam">॥ శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు ॥</div>
+                  <div class="gate-shloka">
+                      కల్యాణాద్భుత గాత్రాయ కామితార్థ ప్రదాయినే ।<br>
+                      శ్రీమద్వేంకటనాథాయ శ్రీనివాసాయ మంగళమ్ ॥
+                  </div>
+                  <div class="gate-title-tag">WEDDING INVITATION</div>
+              </div>
           </div>
 
-          <!-- 3. Traditional Gold Divider -->
-          <div class="welcome-divider">
-              <span class="motif-line"></span>
-              <span class="motif-icon">❖</span>
-              <span class="motif-line"></span>
+          <!-- 2. Center Architectural Portal (Pillars + Double Doors) -->
+          <div class="doors-portal">
+              <!-- Left Royal Pillar -->
+              <div class="palace-pillar pillar-left">
+                  <div class="pillar-cap">❖</div>
+                  <div class="pillar-shaft"></div>
+                  <div class="pillar-base"></div>
+              </div>
+
+              <!-- Centered 3D Double Doors -->
+              <div class="temple-doors-frame">
+                  <!-- Left Door Leaf (Groom) -->
+                  <div class="temple-door door-left">
+                      <div class="door-inner-panel">
+                          <div class="door-corner stud-tl"></div>
+                          <div class="door-corner stud-bl"></div>
+                          <div class="door-motif">❖</div>
+                          <div class="door-side-title">GROOM</div>
+                          <h2 class="door-person-name">Kowsik</h2>
+                          <!-- Left Brass Ring Knocker -->
+                          <div class="brass-knocker knocker-left">
+                              <div class="knocker-plate">❖</div>
+                              <div class="knocker-ring"></div>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Center Gold Seam Badge -->
+                  <div class="door-center-seam">
+                      <span class="seam-amp">&amp;</span>
+                  </div>
+
+                  <!-- Right Door Leaf (Bride) -->
+                  <div class="temple-door door-right">
+                      <div class="door-inner-panel">
+                          <div class="door-corner stud-tr"></div>
+                          <div class="door-corner stud-br"></div>
+                          <div class="door-motif">❖</div>
+                          <div class="door-side-title">BRIDE</div>
+                          <h2 class="door-person-name">Sudha</h2>
+                          <!-- Right Brass Ring Knocker -->
+                          <div class="brass-knocker knocker-right">
+                              <div class="knocker-plate">❖</div>
+                              <div class="knocker-ring"></div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Right Royal Pillar -->
+              <div class="palace-pillar pillar-right">
+                  <div class="pillar-cap">❖</div>
+                  <div class="pillar-shaft"></div>
+                  <div class="pillar-base"></div>
+              </div>
           </div>
 
-          <p class="welcome-subtitle">WEDDING INVITATION</p>
-          <h1 class="welcome-title">Kowsik &amp; Sudha</h1>
-          <p class="welcome-date">DECEMBER 20, 2026</p>
-          <p class="welcome-venue">PORUMAMILLA &amp; VEMPALLI</p>
-          <button id="open-invitation" class="welcome-btn traditional-btn">Enter the Melody of Our Love 🪕</button>
+          <!-- 3. Bottom Gate Stage (Date, Venue & Golden Latch Button) -->
+          <div class="gateway-footer">
+              <p class="gate-event-date">DECEMBER 20, 2026</p>
+              <p class="gate-event-venue">PORUMAMILLA &amp; VEMPALLI</p>
+              <button id="open-invitation" class="door-open-button">
+                  Open Wedding Doors 🪕
+              </button>
+              <p class="door-tap-hint">✨ Tap the button or doors to enter ✨</p>
+          </div>
+
       </div>
   </div>
+
 
   <div id="wedding-site">
       <div id="particles-js"></div>
@@ -182,45 +246,69 @@
 
   <script>
       document.addEventListener("DOMContentLoaded", function () {
-        // --- 1. Welcome Gate & Background Music Logic ---
-        const openButton = document.getElementById("open-invitation") || document.getElementById("enter-btn");
+                // --- 1. Royal Temple Doors Opening Logic ---
+        const openButton = document.getElementById("open-invitation");
+        const welcomeGate = document.getElementById("welcome-gate");
+        const weddingSite = document.getElementById("wedding-site");
         const music = document.getElementById("bgMusic");
-        const musicToggleButton = document.querySelector(".music-button button") || document.querySelector(".music-button");
+        const musicToggleButton =
+          document.querySelector(".music-button button") ||
+          document.querySelector(".music-button");
 
-        if (openButton) {
-          openButton.addEventListener("click", function () {
-            // 1a. Play music on direct user click (satisfies autoplay policies)
-            if (music) {
-              music.muted = false;
-              music.play().then(() => {
+        let doorsOpened = false;
+
+        function openTempleDoors() {
+          if (doorsOpened) return;
+          doorsOpened = true;
+
+          // 1a. Play music immediately on click
+          if (music) {
+            music.muted = false;
+            music
+              .play()
+              .then(() => {
                 if (musicToggleButton) musicToggleButton.textContent = "🔊";
-              }).catch((err) => {
-                console.warn("Playback blocked or failed:", err);
-              });
-            }
+              })
+              .catch((err) => console.warn("Audio playback note:", err));
+          }
 
-            // 1b. Reveal wedding site & hide welcome gate
-            const weddingSite = document.getElementById("wedding-site");
-            const welcomeGate = document.getElementById("welcome-gate");
+          // 1b. Reveal the wedding site behind the opening doors
+          if (weddingSite) weddingSite.style.display = "block";
+          window.scrollTo(0, 0);
 
-            if (weddingSite) weddingSite.style.display = "block";
-            if (typeof initializeParticles === "function") {
-              initializeParticles(document.body.classList.contains("night-mode"));
-            }
-            if (welcomeGate) welcomeGate.style.display = "none";
+          // 1c. Trigger 3D swinging door animation
+          if (welcomeGate) {
+            welcomeGate.classList.add("doors-open");
 
-            window.scrollTo(0, 0);
-          });
+            // Wait 1.4 seconds for doors to swing wide open before hiding gate
+            setTimeout(function () {
+              welcomeGate.style.display = "none";
+              if (typeof initializeParticles === "function") {
+                initializeParticles(document.body.classList.contains("night-mode"));
+              }
+            }, 1400);
+          }
         }
 
-        // 1c. Allow guest to toggle music (play/pause) once inside
+        // Click button OR click doors to open
+        if (openButton) {
+          openButton.addEventListener("click", openTempleDoors);
+        }
+        if (welcomeGate) {
+          welcomeGate.addEventListener("click", openTempleDoors);
+        }
+
+        // 1d. Allow guests to toggle music (play/pause) once inside
         if (musicToggleButton && music) {
           musicToggleButton.addEventListener("click", function (e) {
             e.stopPropagation();
             if (music.paused) {
-              music.play().then(() => {
-                musicToggleButton.textContent = "🔊";
-              }).catch((err) => console.warn("Toggle play error:", err));
+              music
+                .play()
+                .then(() => {
+                  musicToggleButton.textContent = "🔊";
+                })
+                .catch((err) => console.warn("Toggle play error:", err));
             } else {
               music.pause();
               musicToggleButton.textContent = "🔇";

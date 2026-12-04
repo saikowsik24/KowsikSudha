@@ -853,244 +853,380 @@ body.night-mode #particles-js {
 }
 
 /* ==========================================================================
-   ROYAL SOUTH INDIAN WELCOME GATE (ENHANCED)
+   🛕 ROYAL MANDAPAM PORTAL & CENTERED 3D TEMPLE DOORS
    ========================================================================== */
 
 #welcome-gate {
   position: fixed;
   inset: 0;
-  overflow-y: auto;
-  z-index: 2000;
+  z-index: 2500;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, 4vw, 40px);
-  background: radial-gradient(circle at 50% 35%, #5a1525 0%, #350c18 60%, #1a050b 100%);
-  text-align: center;
-  backdrop-filter: blur(4px);
+  padding: 16px;
+  background: radial-gradient(circle at center, #2e0914 0%, #170308 65%, #0d0104 100%);
+  overflow-y: auto;
+  cursor: pointer;
 }
 
-/* Royal Invitation Card (Soft rounded corners & gold inlay instead of rigid box) */
-.welcome-card.traditional-gate {
+/* Master Mandapam Portal Container */
+.mandapam-gateway {
   position: relative;
-  box-sizing: border-box;
   width: 100%;
   max-width: 580px;
   margin: auto;
-  padding: clamp(36px, 5.5vw, 56px) clamp(24px, 5vw, 48px);
-  background: linear-gradient(165deg, #FFFDF9 0%, #FBF6EE 100%);
-  border: 2px solid #D4AF37;
-  border-radius: 18px;
-  outline: none;
-  box-shadow:
-    0 0 0 1px rgba(212, 175, 55, 0.4),
-    inset 0 0 0 6px #FFFDF9,
-    inset 0 0 0 7.5px rgba(212, 175, 55, 0.45),
-    0 24px 60px rgba(26, 5, 11, 0.45),
-    0 0 35px rgba(212, 175, 55, 0.15);
-  color: #591b2b;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Remove awkward legacy corner leaf symbols */
-.welcome-card::before,
-.welcome-card::after {
-  display: none !important;
-}
-
-/* Sacred Inscription */
-.welcome-mangalam {
-  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
-  font-size: clamp(0.85rem, 2.2vw, 1rem);
-  font-weight: 700;
-  color: #9E2A2B;
-  letter-spacing: 1px;
-  margin: 0 0 6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  text-shadow: 0 1px 1px rgba(158, 42, 43, 0.1);
+  padding: 10px 0;
+  transition: transform 0.6s ease, opacity 0.5s ease;
 }
 
-/* Venkateswara Kalyana Shloka */
-.welcome-shloka {
+/* --- 1. Top Toranam & Sacred Inscription --- */
+.gateway-toranam {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.toranam-garland {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 2.5vw, 14px);
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+.gate-mangalam {
+  font-family: 'Playfair Display', serif, 'Noto Sans Telugu';
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  color: #FFD700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 215, 0, 0.4);
+  margin-bottom: 4px;
+}
+
+.gate-shloka {
   font-family: 'Playfair Display', Georgia, 'Noto Sans Telugu', serif;
-  font-size: clamp(0.78rem, 2vw, 0.88rem);
-  line-height: 1.7;
-  color: #8C6212;
+  font-size: clamp(0.76rem, 2vw, 0.88rem);
+  line-height: 1.6;
+  color: #F8E7BE;
   font-weight: 600;
   font-style: italic;
-  text-align: center;
-  margin: 0 0 14px 0;
-  letter-spacing: 0.3px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  margin-bottom: 6px;
 }
 
-/* Traditional Gold Divider */
-.welcome-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 0 auto 16px auto;
-  max-width: 220px;
-}
-
-.welcome-divider .motif-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-}
-
-.welcome-divider .motif-icon {
+.gate-title-tag {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   color: #D4AF37;
-  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* --- 2. Center Architectural Portal (Pillars + Double Doors) --- */
+.doors-portal {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  margin: 10px 0;
+}
+
+/* Royal Carved Palace Pillars on Left & Right */
+.palace-pillar {
+  width: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.pillar-cap {
+  color: #FFD700;
+  font-size: 1.1rem;
   line-height: 1;
 }
 
-/* Wedding Invitation Subtitle */
-.welcome-subtitle {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.28em;
-  color: #8C6212;
-  text-transform: uppercase;
-  margin: 0 0 10px 0;
-  font-weight: 600;
+.pillar-shaft {
+  flex: 1;
+  width: 12px;
+  background: linear-gradient(90deg, #61460B 0%, #D4AF37 50%, #61460B 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+  margin: 4px 0;
 }
 
-/* Couple Names */
-.welcome-card h1,
-.welcome-title {
-  margin: 0 0 14px 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2.3rem, 7vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #631e31;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 4px rgba(99, 30, 49, 0.08);
+.pillar-base {
+  width: 20px;
+  height: 8px;
+  background: #B38728;
+  border-radius: 2px;
 }
 
-/* Wedding Date */
-.welcome-date {
-  font-family: 'Playfair Display', Georgia, serif;
-  margin: 0 0 8px 0;
-  color: #704355;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-/* 🌟 Porumamilla & Vempalli Venue (Separated with clean breathing room) */
-.welcome-venue {
-  font-family: 'Playfair Display', Georgia, serif;
-  margin: 0 0 28px 0; /* Creates generous 28px space above button */
-  color: #8C6212;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+/* Double Doors Frame */
+.temple-doors-frame {
+  position: relative;
+  flex: 1;
+  max-width: 480px;
+  height: clamp(280px, 46vh, 360px);
   display: flex;
+  border: 3px solid #D4AF37;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.85),
+    0 0 20px rgba(212, 175, 55, 0.25);
+  background: #120306;
+}
+
+/* The Left and Right Temple Doors */
+.temple-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  /* Rich Teakwood & Royal Crimson Velvet Finish */
+  background:
+    radial-gradient(ellipse at center, rgba(160, 35, 60, 0.3) 0%, rgba(15, 2, 5, 0.95) 100%),
+    linear-gradient(135deg, #440f1c 0%, #290810 50%, #150206 100%);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.9);
+  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  z-index: 10;
+}
+
+.door-left {
+  transform-origin: left center;
+  border-right: 2px solid #D4AF37;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.door-right {
+  transform-origin: right center;
+  border-left: 2px solid #D4AF37;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Inner Carved Panels */
+.door-inner-panel {
+  position: relative;
+  height: calc(100% - 24px);
+  margin: 12px;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  padding: 10px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
 }
 
-.welcome-venue::before,
-.welcome-venue::after {
-  content: "•";
+/* Corner Studs */
+.door-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF0A8, #D4AF37 60%, #5E4108 100%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.stud-tl { top: 6px; left: 6px; }
+.stud-bl { bottom: 6px; left: 6px; }
+.stud-tr { top: 6px; right: 6px; }
+.stud-br { bottom: 6px; right: 6px; }
+
+.door-motif {
   color: #D4AF37;
   font-size: 0.9rem;
+  margin-bottom: 6px;
 }
 
-/* 🌟 Royal Pill Button (Floating, glowing, not cramped) */
-#open-invitation,
-.welcome-btn.traditional-btn {
+.door-side-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: #D4AF37;
+  margin-bottom: 4px;
+}
+
+.door-person-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  font-weight: 700;
+  color: #FFF9EA;
+  margin: 0;
+  line-height: 1.1;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.95),
+    0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* Traditional Brass Ring Knockers */
+.brass-knocker {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+}
+.knocker-left { right: 8px; }
+.knocker-right { left: 8px; }
+
+.knocker-plate {
+  font-size: 1.1rem;
+  color: #FFD700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.knocker-ring {
+  width: 22px;
+  height: 28px;
+  margin-top: -4px;
+  border: 3.5px solid #D4AF37;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Center Golden Ampersand Joining the Doors */
+.door-center-seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.seam-amp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  margin-top: 4px;
-  padding: 15px 36px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFEBA3 0%, #D4AF37 60%, #8C6514 100%);
+  color: #2D0811;
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.02rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: 1.5px solid #FFF5D0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.5);
+}
+
+/* --- 3. Bottom Gate Stage --- */
+.gateway-footer {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.gate-event-date {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
   font-weight: 600;
+  color: #F8E7BE;
+  letter-spacing: 0.18em;
+  margin: 0 0 4px 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.gate-event-venue {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFD700;
+  letter-spacing: 0.2em;
+  margin: 0 0 16px 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Royal Golden Opening Button */
+.door-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 36px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: #FFFDF8;
-  background: linear-gradient(135deg, #7A1D34 0%, #521323 100%);
-  border: 1.5px solid #D4AF37;
-  border-radius: 50px; /* Smooth royal pill shape */
+  color: #2D0811;
+  background: linear-gradient(135deg, #FFE89C 0%, #D4AF37 50%, #9A7B1C 100%);
+  border: 1.5px solid #FFF5CC;
+  border-radius: 50px;
   box-shadow:
-    0 6px 20px rgba(82, 19, 35, 0.4),
-    0 0 12px rgba(212, 175, 55, 0.25);
+    0 8px 24px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(212, 175, 55, 0.55);
   cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  -webkit-tap-highlight-color: transparent;
+  transition: all 0.3s ease;
 }
 
-#open-invitation:hover,
-.welcome-btn.traditional-btn:hover {
-  background: linear-gradient(135deg, #8E233E 0%, #63172B 100%);
-  transform: translateY(-2px);
-  box-shadow:
-    0 10px 28px rgba(82, 19, 35, 0.5),
-    0 0 20px rgba(212, 175, 55, 0.5);
-  border-color: #F1D279;
+.door-open-button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.8);
+  border-color: #FFFFFF;
 }
 
-#open-invitation:focus-visible {
-  outline: 3px solid #D4AF37;
-  outline-offset: 4px;
+.door-tap-hint {
+  margin: 10px 0 0 0;
+  font-size: 0.74rem;
+  color: #D4AF37;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
 }
 
-/* Responsive Mobile Layout */
+/* ==========================================================================
+   🚪 3D DOOR OPENING ANIMATION (Triggers on click)
+   ========================================================================== */
+#welcome-gate.doors-open .door-left {
+  transform: perspective(1200px) rotateY(-115deg);
+}
+
+#welcome-gate.doors-open .door-right {
+  transform: perspective(1200px) rotateY(115deg);
+}
+
+#welcome-gate.doors-open .door-center-seam {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  transition: all 0.4s ease;
+}
+
+#welcome-gate.doors-open .mandapam-gateway {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
+}
+
+/* Mobile Adjustments */
 @media (max-width: 600px) {
-  #welcome-gate {
-    padding: 16px;
+  .mandapam-gateway {
+    max-width: 100%;
   }
-
-  .welcome-card.traditional-gate {
-    padding: 28px 18px 32px 18px;
-    border-radius: 14px;
-    box-shadow:
-      0 0 0 1px rgba(212, 175, 55, 0.4),
-      inset 0 0 0 4px #FFFDF9,
-      inset 0 0 0 5.5px rgba(212, 175, 55, 0.4),
-      0 16px 40px rgba(26, 5, 11, 0.4);
+  .temple-doors-frame {
+    height: 270px;
   }
-
-  .welcome-mangalam {
-    font-size: 0.8rem;
+  .door-inner-panel {
+    margin: 8px;
+    padding: 6px;
   }
-
-  .welcome-shloka {
-    font-size: 0.74rem;
-    line-height: 1.55;
-    margin-bottom: 10px;
+  .door-person-name {
+    font-size: 1.5rem;
   }
-
-  .welcome-title {
-    font-size: 2.1rem;
-    margin-bottom: 10px;
+  .palace-pillar {
+    width: 18px;
   }
-
-  .welcome-date {
-    font-size: 0.8rem;
-    margin-bottom: 6px;
-  }
-
-  .welcome-venue {
-    font-size: 0.76rem;
-    letter-spacing: 0.14em;
-    margin-bottom: 22px;
-  }
-
-  #open-invitation,
-  .welcome-btn.traditional-btn {
-    width: 100%;
-    max-width: 320px;
-    padding: 13px 20px;
-    font-size: 0.95rem;
+  .pillar-shaft {
+    width: 8px;
   }
 }
