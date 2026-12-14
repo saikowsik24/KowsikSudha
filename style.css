@@ -595,20 +595,146 @@ footer p:last-child {
   color: #777; /* Darker grey for readability */
 }
 
-/* Scrollable photo strip */
-.photo {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
-  background-color: transparent;
+/* ==========================================================================
+   📸 ROMANTIC PHOTO SLIDER
+   ========================================================================== */
+.slider-wrapper {
+  position: relative;
+  max-width: 480px;
+  margin: 1.5rem auto 1rem auto;
+  padding: 0 10px;
 }
 
-.photo img {
-  height: 320px;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 0 3px #ffe3ed;
+  background: #fdf5f7;
+}
+
+/* Individual Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  transform: scale(1.03);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Left / Right Navigation Buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #D4AF37;
+  color: #c2185b;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.slider-btn:hover {
+  background: #c2185b;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 18px rgba(194, 24, 91, 0.35);
+}
+
+.prev-btn { left: 16px; }
+.next-btn { right: 16px; }
+
+/* Indicator Dots */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e0b0be;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  width: 26px;
+  border-radius: 10px;
+  background: #c2185b;
+  box-shadow: 0 2px 8px rgba(194, 24, 91, 0.4);
+}
+
+/* Night Mode Slider Adjustments */
+.night-mode .slider-container {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px #3b506b;
+  background: #1f2a3a;
+}
+
+.night-mode .slider-btn {
+  background: rgba(31, 42, 58, 0.85);
+  border-color: #D4AF37;
+  color: #add8e6;
+}
+
+.night-mode .slider-btn:hover {
+  background: #add8e6;
+  color: #1f2a3a;
+}
+
+.night-mode .dot {
+  background: #3b506b;
+}
+
+.night-mode .dot.active {
+  background: #add8e6;
+  box-shadow: 0 0 10px rgba(173, 216, 230, 0.6);
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+  .slider-wrapper {
+    max-width: 330px;
+  }
+  .slider-container {
+    height: 330px;
+  }
+  .slider-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .prev-btn { left: 10px; }
+  .next-btn { right: 10px; }
 }
 
 /* Romantic message */
