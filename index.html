@@ -216,17 +216,48 @@
       </div>
     </header>
 
-    <section class="couple" id="couple">
-      <h2>👫❤️ Meet the Couple</h2>
+      <section class="couple" id="couple">
+          <h2>👫❤️ Meet the Couple</h2>
 
-      <div class="photo">
-        <img src="Couple_Photo.jpeg" alt="Groom and Bride" />
-      </div>
-      <div class="couple-name">
-        <h3>Kowsik❤️Sudha</h3>
-      </div>
-      <p class="love-message">💞 Hand in hand, with hearts entwined — we’re writing the first chapter of forever. Celebrate it with us. 💞</p>
-    </section>
+          <!-- 📸 ROMANTIC COUPLE PHOTO SLIDER -->
+          <div class="slider-wrapper">
+              <div class="slider-container" id="photoSlider">
+                  <!-- Slide 1 -->
+                  <div class="slide active">
+                      <img src="Couple_Photo.jpeg" alt="Kowsik & Sudha 1" />
+                  </div>
+                  <!-- Slide 2 (Change filename to your 2nd photo) -->
+                  <div class="slide">
+                      <img src="Couple_Photo2.jpeg" alt="Kowsik & Sudha 2" />
+                  </div>
+                  <!-- Slide 3 (Change filename to your 3rd photo) -->
+                  <div class="slide">
+                      <img src="Couple_Photo3.jpeg" alt="Kowsik & Sudha 3" />
+                  </div>
+                  <!-- Slide 4 (Optional: add as many as you want) -->
+                  <div class="slide">
+                      <img src="Couple_Photo4.jpeg" alt="Kowsik & Sudha 4" />
+                  </div>
+              </div>
+
+              <!-- Previous & Next Navigation Arrows -->
+              <button class="slider-btn prev-btn" id="prevSlide" aria-label="Previous Photo">&#10094;</button>
+              <button class="slider-btn next-btn" id="nextSlide" aria-label="Next Photo">&#10095;</button>
+
+              <!-- Indicator Dots -->
+              <div class="slider-dots" id="sliderDots">
+                  <span class="dot active" data-index="0"></span>
+                  <span class="dot" data-index="1"></span>
+                  <span class="dot" data-index="2"></span>
+                  <span class="dot" data-index="3"></span>
+              </div>
+          </div>
+
+          <div class="couple-name">
+              <h3>Kowsik❤️Sudha</h3>
+          </div>
+          <p class="love-message">💞 Hand in hand, with hearts entwined — we’re writing the first chapter of forever. Celebrate it with us. 💞</p>
+      </section>
 
 
     <section class="events" id="events">
@@ -522,7 +553,7 @@
           setTimeout(scrollToTop, 100);
         }
 
-        const homeLink = document.querySelector('a[href="#home"]');
+                const homeLink = document.querySelector('a[href="#home"]');
         if (homeLink) {
           homeLink.addEventListener('click', function (e) {
             e.preventDefault();
@@ -533,9 +564,90 @@
             history.pushState(null, null, '#home');
           });
         }
+
+        // --- 5. Couple Photo Slider Logic ---
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+        const prevBtn = document.getElementById("prevSlide");
+        const nextBtn = document.getElementById("nextSlide");
+        const sliderContainer = document.getElementById("photoSlider");
+
+        if (slides.length > 0) {
+          let currentSlide = 0;
+          let slideInterval;
+
+          function showSlide(index) {
+            slides.forEach((s) => s.classList.remove("active"));
+            dots.forEach((d) => d.classList.remove("active"));
+
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add("active");
+            if (dots[currentSlide]) dots[currentSlide].classList.add("active");
+          }
+
+          function next() {
+            showSlide(currentSlide + 1);
+          }
+
+          function prev() {
+            showSlide(currentSlide - 1);
+          }
+
+          function startAutoSlide() {
+            slideInterval = setInterval(next, 3500); // Transitions every 3.5 seconds
+          }
+
+          function stopAutoSlide() {
+            clearInterval(slideInterval);
+          }
+
+          if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+              stopAutoSlide();
+              next();
+              startAutoSlide();
+            });
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+              stopAutoSlide();
+              prev();
+              startAutoSlide();
+            });
+          }
+
+          dots.forEach((dot) => {
+            dot.addEventListener("click", (e) => {
+              stopAutoSlide();
+              const idx = parseInt(e.target.getAttribute("data-index"), 10);
+              showSlide(idx);
+              startAutoSlide();
+            });
+          });
+
+          // Touch swipe support for mobile devices
+          let startX = 0;
+          if (sliderContainer) {
+            sliderContainer.addEventListener("touchstart", (e) => {
+              startX = e.touches[0].clientX;
+            }, { passive: true });
+
+            sliderContainer.addEventListener("touchend", (e) => {
+              const diffX = e.changedTouches[0].clientX - startX;
+              if (Math.abs(diffX) > 40) {
+                stopAutoSlide();
+                if (diffX < 0) next(); // Swiped left
+                else prev();          // Swiped right
+                startAutoSlide();
+              }
+            }, { passive: true });
+          }
+
+          startAutoSlide();
+        }
+
       });
   </script>
-
-
   </body>
 </html>
