@@ -105,72 +105,121 @@ h3 {
   padding-bottom: 2px;
 }
 
-/* NIGHT MODE TOGGLE BUTTON - DESKTOP */
-#night-mode-toggle {
-  font-size: 2.5rem; /* Make the icons noticeably bigger */
-  transition: color 0.5s ease;
+
+/* ==========================================================================
+   🌟 BRIGHT & PROMINENT HEADER CONTROLS (TELUGU + NIGHT MODE)
+   ========================================================================== */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1005;
+}
+
+.control-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-family: 'Playfair Display', 'Noto Sans Telugu', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  border: none;
-  background: none;
-  padding: 0;
-  z-index: 1000; /* Ensure it's above other content */
-}
-/* Icon color when the page is in normal (day) mode) */
-.normal-mode #night-mode-toggle {
-  color: #5a5a5a; /* Very bright grey for the moon */
-}
-/* Icon color when the page is in night mode */
-.night-mode #night-mode-toggle {
-  color: #FFD700; /* Changed to Gold for a sun-like appearance */
+  border: 1.5px solid #D4AF37;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
+/* 1. Language Toggle Badge */
+.lang-badge {
+  background: linear-gradient(135deg, #FFFDF8, #FBF0D9);
+  color: #7A192C;
+  box-shadow: 0 2px 8px rgba(122, 25, 44, 0.15);
+}
 
-/* NAVBAR - MOBILE STYLES (for screens up to 768px wide) */
+.lang-badge:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+  background: #FFF8E7;
+}
+
+/* 2. BRIGHT GLOWING NIGHT MODE BADGE (Cannot be missed!) */
+.theme-badge {
+  background: linear-gradient(135deg, #4A1222, #2B0711);
+  color: #FFD700;
+  border-color: #FFD700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: gentlePulse 2.5s infinite ease-in-out;
+}
+
+.theme-badge:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.8), 0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Night Mode Colors for Header Badges */
+.night-mode .lang-badge {
+  background: #253346;
+  color: #FFD700;
+  border-color: #D4AF37;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.night-mode .theme-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+  color: #121C2B;
+  border-color: #FFFDF0;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+}
+
+/* NAVBAR - MOBILE STYLES (Clean Layout with prominent buttons) */
 @media (max-width: 768px) {
   .navbar {
-    flex-direction: column; /* Stack items vertically */
-    align-items: flex-start; /* Align items to the left */
-    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
   }
+
   .nav-logo {
-    font-size: 2rem; /* Slightly smaller logo for mobile */
-    margin-bottom: 0.5rem; /* Space below the logo */
+    order: 1;
+    font-size: 1.8rem;
+    margin-bottom: 0;
   }
-  .initials {
-    font-size: 2rem; /* Consistent with nav-logo on mobile */
+
+  .nav-controls {
+    order: 2;
+    margin-left: auto;
   }
-  .love-symbol {
-    font-size: 1.5rem; /* Consistent with nav-logo on mobile */
+
+  .control-badge {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    gap: 4px;
   }
 
   .navbar ul {
-    flex-direction: row; /* Keep nav links horizontal */
-    justify-content: space-around; /* Distribute links evenly */
-    width: 100%; /* Make links take full width */
-    margin-bottom: 0.5rem; /* Space below the nav links */
-    gap: 0; /* Remove gap if using space-around */
-    padding: 0 1rem; /* Add horizontal padding to the ul itself */
-  }
-
-  .navbar li {
-    flex-basis: 25%; /* Each nav item takes 25% width (4 items) */
-    text-align: center; /* Center the text within each li */
-  }
-
-  .navbar a { /* Apply specific styles to nav links for mobile */
-    font-size: 1rem; /* Makes nav links smaller on mobile for better fit */
-    padding: 0.2rem 0.5rem; /* Adjust padding for mobile hit area */
-  }
-
-  #night-mode-toggle {
-    position: absolute; /* Position it absolutely */
-    top: 1rem; /* Align to the top */
-    right: 1rem; /* Align to the right */
-    font-size: 1.5rem; /* Mobile size for toggle icon */
+    order: 3;
+    width: 100%;
+    margin-top: 0.7rem;
     padding: 0;
-    z-index: 1001; /* Ensure it's above other content in mobile */
+    justify-content: space-around;
   }
 }
+
 
 /* GENERAL MOBILE FONT SIZE ADJUSTMENTS (for screens up to 600px wide) */
 @media (max-width: 600px) {
