@@ -173,20 +173,35 @@
 
   <div id="wedding-site">
       <div id="particles-js"></div>
-    <nav class="navbar">
-      <div class="nav-logo">
-        <span class="initials">K</span>
-        <span class="love-symbol">❤️</span>
-        <span class="initials">S</span>
-      </div>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#couple">Couple</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#venue">Venues</a></li>
-      </ul>
-      <button id="night-mode-toggle"><i class="fa-solid fa-sun"></i></button>
-    </nav>
+      <nav class="navbar">
+          <div class="nav-logo">
+              <span class="initials">K</span>
+              <span class="love-symbol">❤️</span>
+              <span class="initials">S</span>
+          </div>
+
+          <ul class="nav-links">
+              <li><a href="#home" data-en="Home" data-te="హోమ్">Home</a></li>
+              <li><a href="#couple" data-en="Couple" data-te="వధూవరులు">Couple</a></li>
+              <li><a href="#events" data-en="Events" data-te="వేడుకలు">Events</a></li>
+              <li><a href="#venue" data-en="Venues" data-te="వేదికలు">Venues</a></li>
+          </ul>
+
+          <!-- 🌟 BRIGHT & PROMINENT HEADER CONTROLS (LANGUAGE + NIGHT MODE) -->
+          <div class="nav-controls">
+              <!-- Language Switcher Button -->
+              <button id="lang-toggle" class="control-badge lang-badge" title="తెలుగులో చూడండి / Switch to English">
+                  <span class="badge-icon">🌐</span>
+                  <span class="badge-text" id="lang-text">తెలుగు</span>
+              </button>
+
+              <!-- Eye-Catching Glowing Night Mode Toggle -->
+              <button id="night-mode-toggle" class="control-badge theme-badge" title="Toggle Night / Day Mode">
+                  <span class="badge-icon" id="theme-icon"><i class="fa-solid fa-moon"></i></span>
+                  <span class="badge-text" id="theme-text">Night</span>
+              </button>
+          </div>
+      </nav>
 
     <div class="music-button">
       <audio id="bgMusic" autoplay loop muted>
@@ -197,27 +212,27 @@
     </div>
 
 
-    <header class="hero" id="home">
-      <div class="hero-content">
-        <h1 class="highlight">You're Invited!</h1>
-        <h2>To the Wedding of</h2>
-        <h1 class="names">Kowsik & Sudha</h1>
-        <p>📍Sri Vasavi Kalyana Mandapam , Porumamilla </p>
-        <p>📅 December 20th, 2026</p>
-        <div class="countdown-wrapper">
-        <h3 class="count-title">In love's infinite journey, our chapter starts in...</h3>
-        <div class="countdown-boxes">
-          <div class="count-box"><span id="days">00</span><label>Days</label></div>
-          <div class="count-box"><span id="hours">00</span><label>Hours</label></div>
-          <div class="count-box"><span id="minutes">00</span><label>Minutes</label></div>
-          <div class="count-box"><span id="seconds">00</span><label>Seconds</label></div>
-        </div>
-      </div>
-      </div>
-    </header>
+      <header class="hero" id="home">
+          <div class="hero-content">
+              <h1 class="highlight" data-en="You're Invited!" data-te="శుభ వివాహ ఆహ్వానం!">You're Invited!</h1>
+              <h2 data-en="To the Wedding of" data-te="శ్రీరస్తు • వీరి కల్యాణ మహోత్సవమునకు">To the Wedding of</h2>
+              <h1 class="names">Kowsik &amp; Sudha</h1>
+              <p data-en="📍Sri Vasavi Kalyana Mandapam, Porumamilla" data-te="📍శ్రీ వాసవి కల్యాణ మండపం, పోరుమామిళ్ల">📍Sri Vasavi Kalyana Mandapam , Porumamilla </p>
+              <p data-en="📅 December 20th, 2026" data-te="📅 డిసెంబర్ 20, 2026">📅 December 20th, 2026</p>
+              <div class="countdown-wrapper">
+                  <h3 class="count-title" data-en="In love's infinite journey, our chapter starts in..." data-te="ప్రేమ అనంత ప్రయాణంలో మా సరికొత్త అధ్యాయం ప్రారంభం కాబోతోంది...">In love's infinite journey, our chapter starts in...</h3>
+                  <div class="countdown-boxes">
+                      <div class="count-box"><span id="days">00</span><label data-en="Days" data-te="రోజులు">Days</label></div>
+                      <div class="count-box"><span id="hours">00</span><label data-en="Hours" data-te="గంటలు">Hours</label></div>
+                      <div class="count-box"><span id="minutes">00</span><label data-en="Minutes" data-te="నిమిషాలు">Minutes</label></div>
+                      <div class="count-box"><span id="seconds">00</span><label data-en="Seconds" data-te="సెకన్లు">Seconds</label></div>
+                  </div>
+              </div>
+          </div>
+      </header>
 
       <section class="couple" id="couple">
-          <h2>👫❤️ Meet the Couple</h2>
+          <h2 data-en="👫❤️ Meet the Couple" data-te="👫❤️ వధూవరుల పరిచయం">👫❤️ Meet the Couple</h2>
 
           <!-- 📸 ROMANTIC COUPLE PHOTO SLIDER -->
           <div class="slider-wrapper">
@@ -267,39 +282,43 @@
           <div class="couple-name">
               <h3>Kowsik❤️Sudha</h3>
           </div>
-          <p class="love-message">💞 Hand in hand, with hearts entwined — we’re writing the first chapter of forever. Celebrate it with us. 💞</p>
+          <p class="love-message"
+             data-en="💞 Two souls, seven sacred vows, and a lifetime of love. Be there to bless our beautiful beginning. 💞"
+             data-te="💞 రెండు మనసులు, ఏడడుగుల బంధం, జీవితాంతం నిలిచే ప్రేమ. మా నూతన ప్రయాణాన్ని మీ అమూల్యమైన ఆశీస్సులతో దీవించండి. 💞">
+              💞 Two souls, seven sacred vows, and a lifetime of love. Be there to bless our beautiful beginning. 💞
+          </p>
       </section>
 
 
     <section class="events" id="events">
-      <h2>🎉 Events</h2>
+        <h2 data-en="🎉 Events" data-te="🎉 శుభ కార్యక్రమాలు">🎉 Events</h2>
       <div class="event-list">
         <div class="event">
-          <h4>🌸 Haldi Ceremony</h4>
-          <p><span>🗓️</span> Dec 18, 2026 &nbsp; <span>⏰</span> 10:00 AM<br>
-            📍 Porumamilla & Vempalli</p>
+            <h4 data-en="🌸 Haldi Ceremony" data-te="🌸 పసుపు వేడుక">🌸 Haldi Ceremony</h4>
+            <p><span data-en="🗓️ Dec 18, 2026 ⏰ 10:00 AM" data-te="🗓️ డిసెంబర్ 18, 2026 ⏰ ఉదయం 10:00 గంటలకు">🗓️ Dec 18, 2026 &nbsp; ⏰ 10:00 AM</span><br>
+                <span data-en="📍 Vempalli & Porumamilla " data-te="📍 వేంపల్ల & పోరుమామిళ్లి">📍 Vempalli &amp; Porumamilla</span></p>
         </div>
         <div class="event">
-          <h4>🍽 Reception & Dinner</h4>
-          <p><span>🗓️</span> Dec 19, 2026 &nbsp; <span>⏰</span> 7:00 PM<br>
-            📍 Sri Vasavi Kalyana Mandapam , Porumamilla</p>
+            <h4 data-en="🍽 Reception & Dinner" data-te="🍽 రిసెప్షన్ & విందు">🍽 Reception & Dinner</h4>
+            <p><span data-en="🗓️ Dec 19, 2026 ⏰ 7:00 PM" data-te="🗓️ డిసెంబర్ 19, 2026 ⏰ సాయంత్రం 7:00 గంటలకు">🗓️ Dec 19, 2026 &nbsp; ⏰ 7:00 PM</span><br>
+                <span data-en="📍 Sri Vasavi Kalyana Mandapam, Porumamilla" data-te="📍 శ్రీ వాసవి కల్యాణ మండపం, పోరుమామిళ్ల">📍 Sri Vasavi Kalyana Mandapam , Porumamilla</span></p>
         </div>
         <div class="event">
-          <h4>💍 Wedding Ceremony</h4>
-          <p><span>🗓️</span> Dec 19 & 20, 2026 &nbsp; <span>⏰</span> 05:20 AM<br>
-            📍 Sri Vasavi Kalyana Mandapam , Porumamilla</p>
+            <h4 data-en="💍 Wedding Ceremony" data-te="💍 శుభ ముహూర్తం (వివాహం)">💍 Wedding Ceremony</h4>
+            <p><span data-en="🗓️ Dec 19 & 20, 2026 ⏰ 05:20 AM" data-te="🗓️ డిసెంబర్ 19 & 20, 2026 ⏰ తెల్లవారుజామున 05:20 గంటలకు">🗓️ Dec 19 &amp; 20, 2026 &nbsp; ⏰ 05:20 AM</span><br>
+                <span data-en="📍 Sri Vasavi Kalyana Mandapam, Porumamilla" data-te="📍 శ్రీ వాసవి కల్యాణ మండపం, పోరుమామిళ్ల">📍 Sri Vasavi Kalyana Mandapam , Porumamilla</span></p>
         </div>
         <div class="event">
-          <h4>🙏🕉️ Satyanarayana Swamy Vratam</h4>
-          <p><span>🗓️</span> Dec 24, 2026 &nbsp; <span>⏰</span> 9:00 AM<br>
-            📍 Vempalli</p>
+            <h4 data-en="🙏🕉️ Satyanarayana Swamy Vratam" data-te="🙏🕉️ శ్రీ సత్యనారాయణ స్వామి వ్రతం">🙏🕉️ Satyanarayana Swamy Vratam</h4>
+            <p><span data-en="🗓️ Dec 24, 2026 ⏰ 9:00 AM" data-te="🗓️ డిసెంబర్ 24, 2026 ⏰ ఉదయం 9:00 గంటలకు">🗓️ Dec 24, 2026 &nbsp; ⏰ 9:00 AM</span><br>
+                <span data-en="📍 Vempalli" data-te="📍 వేంపల్లి">📍 Vempalli</span></p>
         </div>
       </div>
     </section>
 
 
     <section class="venue" id="venue">
-      <h2>📍 Venues</h2>
+        <h2 data-en="📍 Venues" data-te="📍 వేదిక వివరాలు">📍 Venues</h2>
       <div class="venue-cards">
         <div class="card">
           <h3>Haldi Ceremony</h3>
@@ -327,25 +346,27 @@
     </section>
 
     <section class="guests" id="guests">
-  <h2><span class="icon">🎀</span> Invited By</h2>
-  <p class="guest-subtitle">
-    We are blessed to celebrate with those closest to our hearts.
-  </p>
+        <h2 data-en="🎀 Invited By" data-te="🎀 ఆహ్వానించువారు"><span class="icon">🎀</span> Invited By</h2>
+        <p class="guest-subtitle"
+           data-en="We are blessed to celebrate with those closest to our hearts."
+           data-te="మా ఈ శుభకార్యానికి విచ్చేసి వధూవరులను ఆశీర్వదించగలరు.">
+            We are blessed to celebrate with those closest to our hearts.
+        </p>
 
   <div class="guest-boxes">
     <div class="guest-card">
-      <h3><span class="icon">💖</span> Groom’s Family</h3>
+        <h3 data-en="💖 Groom's Family" data-te="💖 వరుని కుటుంబం"><span class="icon">💖</span> Groom’s Family</h3>
       <ul>
-        <li>Meda Siva Sankar</li>
-        <li>Meda Subhashini</li>
+          <li data-en="Meda Siva Sankar" data-te="మేడా శివ శంకర్">Meda Siva Sankar</li>
+          <li data-en="Meda Subhashini" data-te="మేడా సుభాషిణి">Meda Subhashini</li>
       </ul>
     </div>
     <div class="guest-card">
-      <h3><span class="icon">💖</span> Bride’s Family</h3>
-      <ul>
-        <li>Challagundla Venkata Subbaiah</li>
-        <li>Challagundla Padmavathi</li>
-      </ul>
+        <h3 data-en="💖 Bride's Family" data-te="💖 వధువు కుటుంబం"><span class="icon">💖</span> Bride’s Family</h3>
+        <ul>
+            <li data-en="Challagundla Venkata Subbaiah" data-te="చల్లగుండ్ల వెంకట సుబ్బయ్య">Challagundla Venkata Subbaiah</li>
+            <li data-en="Challagundla Padmavathi" data-te="చల్లగుండ్ల పద్మావతి">Challagundla Padmavathi</li>
+        </ul>
     </div>
   </div>
    </section>
@@ -465,95 +486,78 @@
         const intervalId = setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // --- 3. Night Mode / Particles Logic (Particles.js) ---
+
+                // --- 3. Night Mode & Theme Toggle Logic ---
         const body = document.body;
         const nightModeToggle = document.getElementById("night-mode-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeText = document.getElementById("theme-text");
 
-        function initializeParticles(isNightMode) {
-          if (typeof particlesJS !== "function") return;
-
-          if (window.pJSDom && window.pJSDom[0]) {
-            window.pJSDom[0].pJS.fn.vendors.destroypJS();
-            window.pJSDom = [];
+        function updateThemeButton(isNight) {
+          if (themeIcon) {
+            themeIcon.innerHTML = isNight
+              ? '<i class="fa-solid fa-sun"></i>'
+              : '<i class="fa-solid fa-moon"></i>';
           }
-
-          if (isNightMode) {
-            // NIGHT MODE: Golden star points
-            particlesJS("particles-js", {
-              particles: {
-                number: { value: 90, density: { enable: true, value_area: 800 } },
-                shape: { type: "circle" },
-                color: { value: "#fff4ce" },
-                opacity: {
-                  value: 1,
-                  random: true,
-                  anim: { enable: true, speed: 2, opacity_min: 0.1, sync: false }
-                },
-                size: { value: 2.5, random: true, anim: { enable: false } },
-                line_linked: { enable: false },
-                move: {
-                  enable: true,
-                  speed: 2,
-                  direction: "bottom",
-                  random: false,
-                  straight: true,
-                  out_mode: "out",
-                  bounce: false
-                }
-              },
-              interactivity: {
-                detect_on: "canvas",
-                events: { onhover: { enable: false }, onclick: { enable: false }, resize: true }
-              },
-              retina_detect: true
-            });
-          } else {
-            // NORMAL MODE: Floating hearts
-            particlesJS("particles-js", {
-              particles: {
-                number: { value: 20, density: { enable: true, value_area: 800 } },
-                shape: {
-                  type: "image",
-                  image: {
-                    src: "https://cdn.jsdelivr.net/gh/encharm/Font-Awesome-SVG-PNG@master/black/png/32/heart.png",
-                    width: 32,
-                    height: 32
-                  }
-                },
-                opacity: { value: 0.8, random: true },
-                size: { value: 16, random: true },
-                move: { enable: true, speed: 2, direction: "top", out_mode: "out" }
-              },
-              interactivity: {
-                detect_on: "canvas",
-                events: { onhover: { enable: false }, onclick: { enable: false }, resize: true }
-              },
-              retina_detect: true
-            });
+          if (themeText) {
+            const currentLang = document.documentElement.lang || "en";
+            if (currentLang === "te") {
+              themeText.textContent = isNight ? "పగలు" : "రాత్రి";
+            } else {
+              themeText.textContent = isNight ? "Day" : "Night";
+            }
           }
         }
 
-        // Expose initializeParticles globally
-        window.initializeParticles = initializeParticles;
-
-        // Initialize mode & toggle button icon
-        body.classList.add("normal-mode");
         if (nightModeToggle) {
-          nightModeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-
           nightModeToggle.addEventListener("click", function () {
             body.classList.toggle("night-mode");
             body.classList.toggle("normal-mode");
+            const isNight = body.classList.contains("night-mode");
+            updateThemeButton(isNight);
 
-            if (body.classList.contains("night-mode")) {
-              nightModeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
-              initializeParticles(true);
-            } else {
-              nightModeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-              initializeParticles(false);
+            if (typeof initializeParticles === "function") {
+              initializeParticles(isNight);
             }
           });
         }
+
+        // --- 3b. Bilingual Translation Logic (English ⇋ తెలుగు) ---
+        const langToggle = document.getElementById("lang-toggle");
+        const langText = document.getElementById("lang-text");
+        let currentLang = "en";
+
+        function switchLanguage(targetLang) {
+          currentLang = targetLang;
+          document.documentElement.lang = targetLang;
+
+          // Translate all elements with data-en & data-te
+          document.querySelectorAll("[data-en]").forEach((el) => {
+            const teText = el.getAttribute("data-te");
+            const enText = el.getAttribute("data-en");
+            if (targetLang === "te" && teText) {
+              el.innerHTML = teText;
+            } else if (targetLang === "en" && enText) {
+              el.innerHTML = enText;
+            }
+          });
+
+          // Update language toggle badge label
+          if (langText) {
+            langText.textContent = targetLang === "te" ? "English" : "తెలుగు";
+          }
+
+          // Keep theme button label synced
+          updateThemeButton(body.classList.contains("night-mode"));
+        }
+
+        if (langToggle) {
+          langToggle.addEventListener("click", function () {
+            const nextLang = currentLang === "en" ? "te" : "en";
+            switchLanguage(nextLang);
+          });
+        }
+
 
         // --- 4. Viewport & Navigation Helpers ---
         function scrollToTop() {
